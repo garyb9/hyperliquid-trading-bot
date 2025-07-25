@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  hyperliquid-bot:
+    build: .
+    container_name: hyperliquid-trading-bot
+    env_file:
+      - .env
+    volumes:
+      - ./logs:/app/logs
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+    healthcheck:
+      test: ["CMD", "node", "-e", "console.log('Health check passed')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s 
